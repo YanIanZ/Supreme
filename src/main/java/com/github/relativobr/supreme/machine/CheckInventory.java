@@ -49,11 +49,11 @@ public class CheckInventory extends SlimefunItem implements InventoryBlock {
 
   public static final SlimefunItemStack CHECK_INVENTORY = new SlimefunItemStack("SUPREME_CHECK_INVENTORY",
       Material.REDSTONE_LAMP, "&bCheckInventory", "", "&fChecks if the nearby chest has the filter item",
-      "&fall faces are being considered (find first)", "&fif found, this block will light up", LoreBuilder.machine(MachineTier.ADVANCED, MachineType.MACHINE),
+      "&fall faces are being considered (find first).item()", "&fif found, this block will light up", LoreBuilder.machine(MachineTier.ADVANCED, MachineType.MACHINE),
       LoreBuilder.speed(1), UtilEnergy.energyPowerPerSecond(0), "", "&3Supreme Machine");
-  private static final ItemStack[] RECIPE_CHECK_INVENTORY = new ItemStack[]{SupremeComponents.ALLOY_AURUM,
-      new ItemStack(Material.REDSTONE_LAMP), SupremeComponents.ALLOY_AURUM, SupremeComponents.INDUCTIVE_MACHINE,
-      SupremeComponents.SYNTHETIC_RUBY, SupremeComponents.INDUCTIVE_MACHINE, new ItemStack(Material.REDSTONE_BLOCK),
+  private static final ItemStack[] RECIPE_CHECK_INVENTORY = new ItemStack[]{SupremeComponents.ALLOY_AURUM.item(),
+      new ItemStack(Material.REDSTONE_LAMP), SupremeComponents.ALLOY_AURUM.item(), SupremeComponents.INDUCTIVE_MACHINE.item(),
+      SupremeComponents.SYNTHETIC_RUBY.item(), SupremeComponents.INDUCTIVE_MACHINE.item(), new ItemStack(Material.REDSTONE_BLOCK),
       new ItemStack(Material.COMPARATOR), new ItemStack(Material.REDSTONE_BLOCK)};
 
   public static void setup(Supreme plugin) {
@@ -178,7 +178,7 @@ public class CheckInventory extends SlimefunItem implements InventoryBlock {
   }
 
   private void buildMenuBorder(BlockMenuPreset menu, int slot) {
-    menu.addItem(slot, new CustomItemStack(Material.WHITE_STAINED_GLASS_PANE, " "),
+    menu.addItem(slot, CustomItemStack.create(Material.WHITE_STAINED_GLASS_PANE, " "),
         ChestMenuUtils.getEmptyClickHandler());
     menu.addMenuClickHandler(slot, ChestMenuUtils.getEmptyClickHandler());
   }
