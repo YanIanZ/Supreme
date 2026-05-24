@@ -106,17 +106,17 @@ public class TechGenerator extends SimpleItemContainerMachine implements Radioac
             getCardTier(tierCard), new ItemStack(input2), new ItemStack(input1),
             new ItemStack(input2),
             new ItemStack(input1)}).register(plugin);
-    TechGenerator.addRecipesToProcess(item, output);
+    TechGenerator.addRecipesToProcess(item.item(), output);
   }
 
   @Nonnull
   private static ItemStack getCardTier(int tierCard) {
     if (tierCard >= 3) {
-      return SupremeComponents.CENTER_CARD_ULTIMATE;
+      return SupremeComponents.CENTER_CARD_ULTIMATE.item();
     } else if (tierCard == 2) {
-      return SupremeComponents.CENTER_CARD_ADVANCED;
+      return SupremeComponents.CENTER_CARD_ADVANCED.item();
     } else {
-      return SupremeComponents.CENTER_CARD_SIMPLE;
+      return SupremeComponents.CENTER_CARD_SIMPLE.item();
     }
   }
 

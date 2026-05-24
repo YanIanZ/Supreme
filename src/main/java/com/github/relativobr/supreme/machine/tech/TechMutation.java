@@ -205,7 +205,7 @@ public class TechMutation extends SimpleItemContainerMachine implements Radioact
       if (this.getProgressTime(b) <= 0) {
 
         if (UtilMachine.getRandomInt() <= (itemProcessing.getChance() * getUpgradeLuck())) {
-          inv.pushItem(((ItemStack) itemProcessing.getOutput()).clone(), this.getOutputSlots());
+          inv.pushItem(itemProcessing.getOutput().item().clone(), this.getOutputSlots());
           invalidProgressBar(inv, Material.BLACK_STAINED_GLASS_PANE, " Success! ");
         } else {
           invalidProgressBar(inv, Material.BLACK_STAINED_GLASS_PANE, " Fail! ");
@@ -216,7 +216,7 @@ public class TechMutation extends SimpleItemContainerMachine implements Radioact
 
       } else {
 
-        this.processTicks(b, inv, itemProcessing.getOutput());
+        this.processTicks(b, inv, itemProcessing.getOutput().item());
 
       }
 
@@ -257,8 +257,8 @@ public class TechMutation extends SimpleItemContainerMachine implements Radioact
   private MobTechMutationGeneric validRecipeItem(BlockMenu inv) {
 
     for (MobTechMutationGeneric produce : this.recipes) {
-      ItemStack input1 = produce.getInput1();
-      ItemStack input2 = produce.getInput2();
+      ItemStack input1 = produce.getInput1().item();
+      ItemStack input2 = produce.getInput2().item();
       if (SlimefunUtils.isItemSimilar(inv.getItemInSlot(getInputSlots()[0]), input1, false, false)
           && SlimefunUtils.isItemSimilar(inv.getItemInSlot(getInputSlots()[1]), input2, false, false)) {
         return produce;
@@ -271,7 +271,7 @@ public class TechMutation extends SimpleItemContainerMachine implements Radioact
   @Nonnull
   @Override
   public List<ItemStack> getDisplayRecipes() {
-    final CustomItemStack separator = CustomItemStack.create(Material.BLACK_STAINED_GLASS_PANE, " ");
+    final ItemStack separator = CustomItemStack.create(Material.BLACK_STAINED_GLASS_PANE, " ");
     List<ItemStack> displayRecipes = new ArrayList();
     this.recipes
         .stream().filter(Objects::nonNull)
@@ -280,10 +280,10 @@ public class TechMutation extends SimpleItemContainerMachine implements Radioact
       if (chance > 100) {
         chance = 100;
       }
-      displayRecipes.add(recipe.getInput1());
+      displayRecipes.add(recipe.getInput1().item());
       displayRecipes.add(CustomItemStack.create(Material.NAME_TAG, " " + chance + "% chance"));
-      displayRecipes.add(recipe.getInput2());
-      displayRecipes.add(recipe.getOutput());
+      displayRecipes.add(recipe.getInput2().item());
+      displayRecipes.add(recipe.getOutput().item());
       displayRecipes.add(separator);
       displayRecipes.add(separator);
     });

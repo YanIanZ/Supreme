@@ -132,6 +132,6 @@ public class ElectricCoreFabricator extends GenericMachine {
         customCoreRecipe.getLastItem().getMaxStackSize());
     return new AbstractItemRecipe(
         new ItemStack[]{itemStack1, itemStack1, itemStack1, itemStack2, itemStack2, itemStack2, itemStack3, itemStack3,
-            itemStack3}, customCoreRecipe.getMaterial());
+            itemStack3}, customCoreRecipe.getMaterial().item());
   }
 }

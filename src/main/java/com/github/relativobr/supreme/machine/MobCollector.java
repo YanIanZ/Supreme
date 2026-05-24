@@ -105,7 +105,7 @@ public class MobCollector extends SimpleItemWithLargeContainerMachine {
             (n) -> n.getType() == EntityType.GLOW_SQUID));
     this.addProduce(
         new MobCollectorMachineRecipe(new ItemStack(Material.GLASS_BOTTLE, this.getSpeed()),
-            new SlimefunItemStack(SlimefunItems.FILLED_FLASK_OF_KNOWLEDGE, this.getSpeed().item()),
+            new SlimefunItemStack(SlimefunItems.FILLED_FLASK_OF_KNOWLEDGE, this.getSpeed()).item(),
             (n) -> n.getType() == EntityType.WITHER));
     this.addProduce(
         new MobCollectorMachineRecipe(new ItemStack(Material.GLASS_BOTTLE, this.getSpeed()),
@@ -182,11 +182,11 @@ public class MobCollector extends SimpleItemWithLargeContainerMachine {
             new ItemStack(Material.COAL, this.getSpeed()),
             (n) -> n.getType() == EntityType.WITHER_SKELETON));
     this.addProduce(new MobCollectorMachineRecipe(new ItemStack(Material.SHEARS),
-        new SlimefunItemStack(SlimefunItems.COMPRESSED_CARBON, this.getSpeed().item()),
+        new SlimefunItemStack(SlimefunItems.COMPRESSED_CARBON, this.getSpeed()).item(),
         (n) -> n.getType() == EntityType.WITHER));
     if (!customBc) {
       this.addProduce(new MobCollectorMachineRecipe(new ItemStack(Material.SHEARS),
-          new SlimefunItemStack(SlimefunItems.BASIC_CIRCUIT_BOARD, this.getSpeed().item()),
+          new SlimefunItemStack(SlimefunItems.BASIC_CIRCUIT_BOARD, this.getSpeed()).item(),
           (n) -> n.getType() == EntityType.IRON_GOLEM));
     }
     this.addProduce(new MobCollectorMachineRecipe(new ItemStack(Material.IRON_SWORD),
@@ -247,7 +247,7 @@ public class MobCollector extends SimpleItemWithLargeContainerMachine {
         new ItemStack(Material.MUTTON, this.getSpeed()), (n) -> n.getType() == EntityType.SHEEP));
     this.addProduce(new MobCollectorMachineRecipe(new ItemStack(Material.IRON_SWORD),
         new ItemStack(Material.SNOWBALL, this.getSpeed()),
-        (n) -> n.getType() == EntityType.SNOWMAN));
+        (n) -> n.getType() == EntityType.SNOW_GOLEM));
     this.addProduce(new MobCollectorMachineRecipe(new ItemStack(Material.IRON_SWORD),
         new ItemStack(Material.IRON_INGOT, this.getSpeed()),
         (n) -> n.getType() == EntityType.IRON_GOLEM));
@@ -267,7 +267,7 @@ public class MobCollector extends SimpleItemWithLargeContainerMachine {
         (n) -> n.getType() == EntityType.WITCH));
     if (!customBc) {
       this.addProduce(new MobCollectorMachineRecipe(new ItemStack(Material.GOLD_INGOT),
-              new SlimefunItemStack(SlimefunItems.STRANGE_NETHER_GOO, this.getSpeed().item()),
+              new SlimefunItemStack(SlimefunItems.STRANGE_NETHER_GOO, this.getSpeed()).item(),
               (n) -> n.getType() == EntityType.PIGLIN));
     }
   }
