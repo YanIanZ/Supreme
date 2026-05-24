@@ -1,11 +1,10 @@
-/bin/
-/.settings/
-/target/
-/.idea/
-/.vscode/
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.idea/
+.vscode/
 *.iml
 .project
 .classpath
-dependency-reduced-pom.xml
 .DS_Store
 eclipse-formatter.xml

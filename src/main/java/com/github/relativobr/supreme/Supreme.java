@@ -139,6 +139,7 @@ public class Supreme extends JavaPlugin implements SlimefunAddon {
 
     Supreme.inst().log(Level.INFO, "########################################");
     Supreme.inst().log(Level.INFO, "      Supreme - By RelativoBR      ");
+    getLogger().log(java.util.logging.Level.INFO, "Maintained by iYanZ");
     Supreme.inst().log(Level.INFO, "########################################");
 
     Config cfg = new Config(this);
